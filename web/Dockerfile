@@ -41,6 +41,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
   && apt-get install -y --no-install-recommends nodejs \
   && rm -rf /var/lib/apt/lists/*
+# No separate `claude` CLI install here: @anthropic-ai/claude-agent-sdk (a
+# web/backend dependency, installed below) bundles its own executable.
 
 # Bun, for the six job-portal CLIs under .agents/skills/*/cli.
 ENV BUN_INSTALL=/usr/local/bun

@@ -8,6 +8,10 @@ import authPlugin from "./auth/plugin.js";
 import authRoutes from "./routes/auth.routes.js";
 import trackerRoutes from "./routes/tracker.routes.js";
 import jobsRoutes from "./routes/jobs.routes.js";
+import scrapeRoutes from "./routes/scrape.routes.js";
+import rankRoutes from "./routes/rank.routes.js";
+import htmlReportRoutes from "./routes/htmlReport.routes.js";
+import filesRoutes from "./routes/files.routes.js";
 
 const config = loadConfig();
 
@@ -27,6 +31,10 @@ await app.register(authPlugin);
 await app.register(authRoutes);
 await app.register(trackerRoutes);
 await app.register(jobsRoutes);
+await app.register(scrapeRoutes);
+await app.register(rankRoutes);
+await app.register(htmlReportRoutes);
+await app.register(filesRoutes);
 
 app.get("/api/health", async () => ({ ok: true }));
 

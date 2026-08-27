@@ -2,8 +2,14 @@
 
 A hosted UI on top of the `ai-job-search` Claude Code workflow. See
 `/home/umer-rauf/.claude/plans/parsed-launching-wadler.md` for the full architecture plan
-and phase breakdown. This is **Phase 0**: skeleton, auth, and a read-only dashboard
-(`/api/tracker`, `/api/jobs`) — no Claude calls yet, no writes yet.
+and phase breakdown.
+
+**Phase 0** (done): skeleton, auth, read-only dashboard.
+**Phase 1** (done): `/scrape`, `/rank`, `/html-report` as real actions via the Claude
+Agent SDK, streamed to the browser over SSE. These three are the "autonomous, streamed"
+tier from the plan — no propose/commit gate, since none of them touch the tracker
+destructively or send anything. `/apply` and the rest of the propose/commit-tier
+commands are Phase 2+.
 
 Nothing under `cv/`, `cover_letters/`, `.claude/`, `.agents/`, `tools/`, `tests/`, or the
 repo root changes because of this app. It reads/writes the same on-disk files
@@ -22,8 +28,16 @@ cp .env.example .env
 node --experimental-strip-types backend/src/auth/hashPassword.ts "your-password"
 # generate IRON_SESSION_PASSWORD:
 openssl rand -base64 32
-# paste both into .env
+# paste both into .env, plus a real ANTHROPIC_API_KEY (required from Phase 1 on -
+# the Agent SDK's spawned `claude` subprocess reads it from the inherited
+# environment; nothing in this app's own code touches the value directly)
 ```
+
+Note: the Agent SDK bundles its own `claude` executable (no separate global
+`npm install -g @anthropic-ai/claude-code` needed for local dev) and, when run from a
+machine that already has an authenticated Claude Code session, may pick that up ahead
+of `ANTHROPIC_API_KEY` for the subprocess's own auth resolution - if you see
+unexpectedly-successful runs locally without a real key configured, that's why.
 
 Run the shared package's watch build once (backend imports its compiled output):
 

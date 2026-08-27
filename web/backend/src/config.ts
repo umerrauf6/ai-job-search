@@ -14,7 +14,10 @@ const EnvSchema = z.object({
   IRON_SESSION_PASSWORD: z
     .string()
     .min(32, "IRON_SESSION_PASSWORD must be at least 32 characters"),
-  ANTHROPIC_API_KEY: z.string().optional(),
+  // Required from Phase 1 onward: the Agent SDK's spawned `claude` subprocess
+  // inherits process.env by default, so this just needs to be set in the
+  // environment — nothing in our own code reads it directly.
+  ANTHROPIC_API_KEY: z.string().min(1, "ANTHROPIC_API_KEY is required"),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 });
 
