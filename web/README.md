@@ -16,6 +16,13 @@ the draft route 404s on any flowId it didn't itself issue via a prior evaluate c
 there is no code path that drafts and compiles documents without a completed evaluation
 first. See the Apply page's implementation and `apply.routes.ts` for the propose/commit
 pattern every later propose/commit route (gmail-sync, expand) should follow.
+**Phase 3** (done): `/setup` as a web form (Path C / interview-mode only — Path A's
+document-folder ingestion with cross-reference conflict resolution is not implemented
+yet), `/outcome` as a structured form, and `/reset` following the same propose/commit
+shape as `/apply` (preview → typed `RESET` confirmation, checked server-side before the
+flow lookup even runs → execute). `/api/setup/detect` and the tracker-reading parts of
+`/api/outcome`'s UI are plain file/git reads with no Claude call — same "plain reads, no
+Claude" pattern as the Phase 0 dashboard.
 
 Nothing under `cv/`, `cover_letters/`, `.claude/`, `.agents/`, `tools/`, `tests/`, or the
 repo root changes because of this app. It reads/writes the same on-disk files

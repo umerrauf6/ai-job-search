@@ -5,6 +5,9 @@ import Login from "./pages/Login.js";
 import Dashboard from "./pages/Dashboard.js";
 import Jobs from "./pages/Jobs.js";
 import Apply from "./pages/Apply.js";
+import Setup from "./pages/Setup.js";
+import Outcome from "./pages/Outcome.js";
+import Reset from "./pages/Reset.js";
 
 type AuthState = "checking" | "authenticated" | "unauthenticated";
 
@@ -36,6 +39,9 @@ export default function App() {
           </NavLink>
           <NavLink to="/jobs">Jobs</NavLink>
           <NavLink to="/apply">Apply</NavLink>
+          <NavLink to="/outcome">Outcome</NavLink>
+          <NavLink to="/setup">Setup</NavLink>
+          <NavLink to="/reset">Reset</NavLink>
         </nav>
         <button
           style={{ marginTop: "1.5rem" }}
@@ -49,6 +55,9 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/apply" element={<Apply />} />
+          <Route path="/outcome" element={<Outcome />} />
+          <Route path="/setup" element={<Setup />} />
+          <Route path="/reset" element={<Reset />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

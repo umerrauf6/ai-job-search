@@ -13,6 +13,9 @@ import rankRoutes from "./routes/rank.routes.js";
 import htmlReportRoutes from "./routes/htmlReport.routes.js";
 import filesRoutes from "./routes/files.routes.js";
 import applyRoutes from "./routes/apply.routes.js";
+import setupRoutes from "./routes/setup.routes.js";
+import outcomeRoutes from "./routes/outcome.routes.js";
+import resetRoutes from "./routes/reset.routes.js";
 
 const config = loadConfig();
 
@@ -37,6 +40,9 @@ await app.register(rankRoutes);
 await app.register(htmlReportRoutes);
 await app.register(filesRoutes);
 await app.register(applyRoutes);
+await app.register(setupRoutes);
+await app.register(outcomeRoutes);
+await app.register(resetRoutes);
 
 app.get("/api/health", async () => ({ ok: true }));
 
