@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      REPO_ROOT: /repo
+      NODE_ENV: development
+    volumes:
+      # Bind-mount the whole repo so edits to .claude/commands, skill files, etc.
+      # are picked up without a rebuild. Node modules stay in named volumes so
+      # the host's (possibly different-OS) node_modules never leaks in.
+      - ..:/repo
+      - backend_node_modules:/repo/web/backend/node_modules
+      - frontend_node_modules:/repo/web/frontend/node_modules
+      - shared_node_modules:/repo/web/shared/node_modules
+
+volumes:
+  backend_node_modules:
+  frontend_node_modules:
+  shared_node_modules:

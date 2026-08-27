@@ -112,3 +112,11 @@ company_research/*.json
 
 # Brainstorm mockups (superpowers visual companion) - never ship
 .superpowers/
+
+# Hosted web app (web/) - build output, deps, and local secrets. Never the
+# source under web/backend/src, web/frontend/src, web/shared/src, or the
+# Dockerfile/compose files themselves.
+web/*/node_modules/
+web/*/dist/
+web/.env*
+!web/.env.example
