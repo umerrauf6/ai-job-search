@@ -1,0 +1,54 @@
+import { useEffect, useState } from "react";
+import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { api } from "./lib/api.js";
+import Login from "./pages/Login.js";
+import Dashboard from "./pages/Dashboard.js";
+import Jobs from "./pages/Jobs.js";
+
+type AuthState = "checking" | "authenticated" | "unauthenticated";
+
+export default function App() {
+  const [auth, setAuth] = useState<AuthState>("checking");
+
+  useEffect(() => {
+    api
+      .me()
+      .then((r) => setAuth(r.authenticated ? "authenticated" : "unauthenticated"))
+      .catch(() => setAuth("unauthenticated"));
+  }, []);
+
+  if (auth === "checking") {
+    return <div className="login-shell">Loading…</div>;
+  }
+
+  if (auth === "unauthenticated") {
+    return <Login onLoggedIn={() => setAuth("authenticated")} />;
+  }
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <h1>AI Job Search</h1>
+        <nav>
+          <NavLink to="/" end>
+            Dashboard
+          </NavLink>
+          <NavLink to="/jobs">Jobs</NavLink>
+        </nav>
+        <button
+          style={{ marginTop: "1.5rem" }}
+          onClick={() => api.logout().then(() => setAuth("unauthenticated"))}
+        >
+          Log out
+        </button>
+      </aside>
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/jobs" element={<Jobs />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

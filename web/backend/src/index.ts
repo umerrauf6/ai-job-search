@@ -1,0 +1,53 @@
+import path from "node:path";
+import Fastify from "fastify";
+import fastifyCookie from "@fastify/cookie";
+import fastifyStatic from "@fastify/static";
+import fastifyRateLimit from "@fastify/rate-limit";
+import { loadConfig } from "./config.js";
+import authPlugin from "./auth/plugin.js";
+import authRoutes from "./routes/auth.routes.js";
+import trackerRoutes from "./routes/tracker.routes.js";
+import jobsRoutes from "./routes/jobs.routes.js";
+
+const config = loadConfig();
+
+const app = Fastify({
+  logger: {
+    level: config.NODE_ENV === "production" ? "info" : "debug",
+    // Never log request bodies: the login route carries a password, and later
+    // routes will carry job-posting text / personal profile data.
+    redact: ["req.body", "req.headers.cookie"],
+  },
+});
+
+await app.register(fastifyCookie);
+await app.register(fastifyRateLimit, { global: false });
+await app.register(authPlugin);
+
+await app.register(authRoutes);
+await app.register(trackerRoutes);
+await app.register(jobsRoutes);
+
+app.get("/api/health", async () => ({ ok: true }));
+
+// Serve the built React SPA. In dev, the frontend runs on its own Vite server
+// (see web/frontend) and proxies /api to this server instead of hitting this block.
+const frontendDist = path.resolve(config.repoRoot, "web/frontend/dist");
+await app.register(fastifyStatic, {
+  root: frontendDist,
+  wildcard: false,
+});
+app.setNotFoundHandler((req, reply) => {
+  if (req.url.startsWith("/api/")) {
+    return reply.code(404).send({ error: "not_found" });
+  }
+  return reply.sendFile("index.html");
+});
+
+app
+  .listen({ port: config.PORT, host: "0.0.0.0" })
+  .then(() => app.log.info(`listening on :${config.PORT}`))
+  .catch((err) => {
+    app.log.error(err);
+    process.exit(1);
+  });
