@@ -4,6 +4,7 @@ import { api } from "./lib/api.js";
 import Login from "./pages/Login.js";
 import Dashboard from "./pages/Dashboard.js";
 import Jobs from "./pages/Jobs.js";
+import Apply from "./pages/Apply.js";
 
 type AuthState = "checking" | "authenticated" | "unauthenticated";
 
@@ -34,6 +35,7 @@ export default function App() {
             Dashboard
           </NavLink>
           <NavLink to="/jobs">Jobs</NavLink>
+          <NavLink to="/apply">Apply</NavLink>
         </nav>
         <button
           style={{ marginTop: "1.5rem" }}
@@ -46,6 +48,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/jobs" element={<Jobs />} />
+          <Route path="/apply" element={<Apply />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

@@ -8,8 +8,14 @@ and phase breakdown.
 **Phase 1** (done): `/scrape`, `/rank`, `/html-report` as real actions via the Claude
 Agent SDK, streamed to the browser over SSE. These three are the "autonomous, streamed"
 tier from the plan — no propose/commit gate, since none of them touch the tracker
-destructively or send anything. `/apply` and the rest of the propose/commit-tier
-commands are Phase 2+.
+destructively or send anything.
+**Phase 2** (done): `/apply`, split into `/api/apply/evaluate` (propose) and
+`/api/apply/:flowId/draft` (commit), plus in-browser PDF preview for the drafted CV and
+cover letter. The `flowId` seam is the actual security control here, not a UI nicety —
+the draft route 404s on any flowId it didn't itself issue via a prior evaluate call, so
+there is no code path that drafts and compiles documents without a completed evaluation
+first. See the Apply page's implementation and `apply.routes.ts` for the propose/commit
+pattern every later propose/commit route (gmail-sync, expand) should follow.
 
 Nothing under `cv/`, `cover_letters/`, `.claude/`, `.agents/`, `tools/`, `tests/`, or the
 repo root changes because of this app. It reads/writes the same on-disk files

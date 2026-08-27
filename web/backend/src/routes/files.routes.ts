@@ -3,11 +3,18 @@ import { readFile } from "node:fs/promises";
 import type { FastifyInstance } from "fastify";
 import { loadConfig } from "../config.js";
 
-// Directories the web app is allowed to serve generated files from. Kept as
-// an explicit allowlist (not "anything under repoRoot") so a malformed/crafted
-// path parameter can never read arbitrary repo files (personal profile data,
-// .env, etc.) through this route.
-const SERVABLE_DIRS = ["reports"] as const;
+// Directories the web app is allowed to serve generated files from, each
+// restricted to the specific extensions that directory is meant to expose.
+// Kept as an explicit allowlist (not "anything under repoRoot") so a
+// malformed/crafted path parameter can never read arbitrary repo files
+// (personal profile data, .env, etc.) through this route. cv/ and
+// cover_letters/ also hold .tex sources, compile artifacts (.log/.aux), and
+// (for cover_letters/) font binaries - only the generated .pdf is servable.
+const SERVABLE_DIRS: Record<string, readonly string[]> = {
+  reports: [".html"],
+  cv: [".pdf"],
+  cover_letters: [".pdf"],
+};
 
 const CONTENT_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -19,8 +26,9 @@ export default async function filesRoutes(app: FastifyInstance) {
     const { repoRoot } = loadConfig();
     const requested = req.params["*"];
 
-    const topDir = requested.split("/")[0];
-    if (!SERVABLE_DIRS.includes(topDir as (typeof SERVABLE_DIRS)[number])) {
+    const topDir = requested.split("/")[0] ?? "";
+    const allowedExts = SERVABLE_DIRS[topDir];
+    if (!allowedExts || !allowedExts.includes(path.extname(requested))) {
       return reply.code(404).send({ error: "not_found" });
     }
 
