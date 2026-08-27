@@ -16,6 +16,8 @@ import applyRoutes from "./routes/apply.routes.js";
 import setupRoutes from "./routes/setup.routes.js";
 import outcomeRoutes from "./routes/outcome.routes.js";
 import resetRoutes from "./routes/reset.routes.js";
+import interviewRoutes from "./routes/interview.routes.js";
+import expandRoutes from "./routes/expand.routes.js";
 
 const config = loadConfig();
 
@@ -43,6 +45,8 @@ await app.register(applyRoutes);
 await app.register(setupRoutes);
 await app.register(outcomeRoutes);
 await app.register(resetRoutes);
+await app.register(interviewRoutes);
+await app.register(expandRoutes);
 
 app.get("/api/health", async () => ({ ok: true }));
 

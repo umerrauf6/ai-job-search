@@ -8,6 +8,8 @@ import Apply from "./pages/Apply.js";
 import Setup from "./pages/Setup.js";
 import Outcome from "./pages/Outcome.js";
 import Reset from "./pages/Reset.js";
+import Interview from "./pages/Interview.js";
+import Expand from "./pages/Expand.js";
 
 type AuthState = "checking" | "authenticated" | "unauthenticated";
 
@@ -42,6 +44,8 @@ export default function App() {
           <NavLink to="/outcome">Outcome</NavLink>
           <NavLink to="/setup">Setup</NavLink>
           <NavLink to="/reset">Reset</NavLink>
+          <NavLink to="/interview">Interview</NavLink>
+          <NavLink to="/expand">Expand</NavLink>
         </nav>
         <button
           style={{ marginTop: "1.5rem" }}
@@ -58,6 +62,8 @@ export default function App() {
           <Route path="/outcome" element={<Outcome />} />
           <Route path="/setup" element={<Setup />} />
           <Route path="/reset" element={<Reset />} />
+          <Route path="/interview" element={<Interview />} />
+          <Route path="/expand" element={<Expand />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

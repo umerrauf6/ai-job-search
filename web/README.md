@@ -23,6 +23,15 @@ shape as `/apply` (preview → typed `RESET` confirmation, checked server-side b
 flow lookup even runs → execute). `/api/setup/detect` and the tracker-reading parts of
 `/api/outcome`'s UI are plain file/git reads with no Claude call — same "plain reads, no
 Claude" pattern as the Phase 0 dashboard.
+**Phase 4 (partial — `/interview` and `/expand` done)**: `/interview`'s prep-pack step
+opens a flow that the mock-interview roleplay resumes turn-by-turn (each turn is a fresh
+POST resuming the same Agent SDK session — chosen over WebSockets to reuse the existing
+propose/commit infrastructure rather than add a new transport). `/expand` follows the
+same propose/commit shape as `/apply`/`/reset`, scoped to the `all`/`skip` choice only —
+per-group review is a later addition. `/gmail-sync` and `/notion-sync` need real external
+OAuth setup (a self-hosted Gmail MCP server; Notion's remote MCP server) that can't be
+completed or verified without the user's own external app registration — see PR
+discussion for how that's being scoped.
 
 Nothing under `cv/`, `cover_letters/`, `.claude/`, `.agents/`, `tools/`, `tests/`, or the
 repo root changes because of this app. It reads/writes the same on-disk files
